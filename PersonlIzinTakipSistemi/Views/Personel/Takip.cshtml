@@ -1,0 +1,123 @@
+﻿
+@{
+    ViewBag.Title = "Takip";
+    Layout = "~/Views/Shared/_LayoutPersonel.cshtml";
+    var izinBasvurulari = ViewData["IzinBasvurulari"] as List<PersonlIzinTakipSistemi.Models.IzinBasvurulari>;
+    var izinTurleri = ViewData["IzinTurleri"] as List<PersonlIzinTakipSistemi.Models.IzinTurleri>;
+    var durumlar = ViewData["Durumlar"] as List<PersonlIzinTakipSistemi.Models.OnayDurum>;
+
+    durumlar = durumlar ?? new List<PersonlIzinTakipSistemi.Models.OnayDurum>();//null kontrolü
+}
+
+
+
+
+<!Doctype html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <style>
+
+        body {
+            background-image: url("/docs/ofis.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .table-tranparent {
+            opacity: 0.8; /* Tablo şeffaflığını ayarlar */
+        }
+
+            .table-tranparent:hover {
+                opacity: 1; /* Üzerine gelindiğinde tamamen opak olur */
+            }
+    </style>
+
+</head>
+<body>
+    <h2>@ViewBag.personel Personeline Ait İzin Başvuruları</h2>
+
+    <table class="table  table-tranparent table-bordered">
+        <thead>
+            <tr>
+                <th>Başvuru Tarihi</th>
+                <th>Bitis Tarihi</th>
+                <th>İzin Türü</th>
+                <th>Onay Durum</th>
+                <th>Reddedilme Sebebi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (izinBasvurulari != null && izinBasvurulari.Any())
+            {
+                foreach (var izin in izinBasvurulari)
+                {
+                    <tr>
+                        <td>
+                            @(izin.basvuruTarih.HasValue
+                            ? izin.basvuruTarih.Value.ToString("dd/MM/yyyy")
+                            : string.Empty)
+                        </td>
+                        <td>
+                            @izin.bitisTarih
+                        </td>
+                        <td>
+                            @{
+                                var izinTur = izinTurleri.FirstOrDefault(it => it.izinTurId == izin.izinTurId);
+                            }
+                            @izinTur.izinTurAd
+                        </td>
+                        <td>
+                            @if (izin.durumId == 1)
+                            {
+                                <text>Onay bekleniyor</text>
+                            }
+                            else if (izin.durumId == 2)
+                            {
+                                <text>Onaylandı</text>
+                            }
+                            else if (izin.durumId == 3)
+                            {
+                                <text>Reddedildi  </text>
+
+
+
+
+                            }
+                        </td>
+                        <td>
+                            @if (izin.durumId == 3)
+                            {
+                                if (izin.redSebep != null)
+                                {
+                                    <div class="mb-3">
+                                        <text> Reddedilme Sebebi: @izin.redSebep </text>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="mb-3">
+                                        <text> Reddedilme sebebi belirtilmemiş</text>
+
+                                    </div>
+
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4">İzin başvurusu bulunmamaktadır.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>
+
+

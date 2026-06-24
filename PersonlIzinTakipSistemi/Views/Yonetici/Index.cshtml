@@ -1,0 +1,86 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutYönetici.cshtml";
+}
+
+<!Doctype html>
+<html lang="en" data-bs-theme="auto">
+<head>
+
+    <style>
+
+        body {
+            background-image: url("/docs/ofis.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        .card-transparent {
+            opacity: 0.8; /* Kartın şeffaflığını ayarlar */
+        }
+
+            .card-transparent:hover {
+                opacity: 1; /* Üzerine gelindiğinde tamamen opak olur */
+            }
+
+        .centered-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Sayfanın yüksekliğini kapsar */
+        }
+
+        .card {
+            width: 18rem;
+            margin: 0 10px; /* Kartlar arasındaki boşluk */
+        }
+
+      
+    </style>
+
+</head>
+<body>
+  
+
+        <h2>@ViewBag.kisiAd Hoş Geldiniz</h2>
+
+        <div class="container centered-container">
+            <div class="row">
+                <div class="col-auto">
+                    <div class="card card-transparent" style="width: 18rem;">
+                        <img src="~/docs/phone.svg" class="card-img-top" style="width: 50px; height:50px;" alt="phone">
+                        <div class="card-body">
+                            <h5 class="card-title">@ViewBag.kisiAd Personelinin Telefon Numarası</h5>
+                            <p class="card-text">@ViewBag.kisiTelefon</p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-auto">
+                    <div class="card card-transparent" style="width: 18rem;">
+                        <img src="~/docs/email.svg" class="card-img-top" style="width: 50px; height:50px;" alt="email">
+                        <div class="card-body">
+                            <h5 class="card-title">@ViewBag.kisiAd Personelinin E-Mail Adresi</h5>
+                            <p class="card-text">@ViewBag.kisiEmail</p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-auto">
+                    <div class="card card-transparent" style="width: 18rem;">
+                        <img src="~/docs/building.svg" class="card-img-top" style="width: 50px; height:50px;" alt="building">
+                        <div class="card-body">
+                            <h5 class="card-title">@ViewBag.kisiAd Personelinin Çalıştığı Departman</h5>
+                            <p class="card-text">@ViewBag.kisiDepartman</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

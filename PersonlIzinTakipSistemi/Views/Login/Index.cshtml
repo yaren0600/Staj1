@@ -1,0 +1,95 @@
+﻿
+@{
+    Layout = null;
+}
+
+
+<!Doctype html>
+<html lang="en" data-bs-theme="auto">
+<head>
+
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+
+    <title>İzin Takip Sistemi Giriş</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/sign-in.css" rel="stylesheet" />
+    <style>
+
+        body {
+            background-image: url("/docs/ofis.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.5); /* Beyaz renk, %50 opaklık */
+            border: 1px solid rgba(0, 0, 0, 0.2); /* Hafif gri bir sınır */
+            color: #000; /* Yazı rengini siyah yapabilirsiniz */
+        }
+
+            .form-control::placeholder {
+                color: rgba(0, 0, 0, 0.5); /* Placeholder rengi */
+            }
+
+            .form-control:focus {
+                background-color: rgba(255, 255, 255, 0.7); /* Focus durumda daha fazla opaklık */
+                border-color: rgba(0, 0, 0, 0.5); /* Daha belirgin bir sınır */
+            }
+
+        .my-button {
+            position: absolute; /* veya relative, fixed, vb. */
+            top: 50px; /* Üstten uzaklık */
+            left: 100px; /* Soldan uzaklık */
+            width: auto;
+        }
+    </style>
+
+</head>
+
+<body class="d-flex align-items-center py-4 bg-body-tertiary">
+
+    <main class="form-signin w-100 m-auto">
+
+        @using (Html.BeginForm("Index", "Login", FormMethod.Post))
+        {
+            <div class="image-container">
+                <img src="~/docs/personel1.png" alt="" width="100" height="100" />
+            </div>
+
+            <h1 class="h3 mb-3 fw-bolder">İzin Takip Sistemi Giriş </h1>
+            <br />
+            <div class="form-floating">
+                <input type="text" class="form-control" id="kullaniciAd" name="kullaniciAd" placeholder="Kullanıcı Adınız" required>
+                <label for="kullaniciAd">Kullanıcı Adınız</label>
+            </div>
+            <br />
+            <div class="form-floating">
+                <input type="password" class="form-control" id="sifre" name="sifre" placeholder="Şifreniz" required>
+                <label for="sifre">Şifreniz</label>
+            </div>
+            <br />
+            <button class=" btn btn-primary w-100 py-2" type="submit">Giriş</button>
+            <br /><br />
+
+            if (ViewBag.mesaj != null)
+            {
+                <div class="alert alert-danger" role="alert">
+                    @ViewBag.mesaj
+                </div>
+            }
+
+        }
+
+    <p>Hesabınız yok mu? <a href="/Personel/Kayit/">Kayıt Olun</a></p>
+
+    </main>
+
+
+
+</body>
+</html>

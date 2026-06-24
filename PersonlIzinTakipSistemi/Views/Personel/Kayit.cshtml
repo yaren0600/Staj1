@@ -1,0 +1,101 @@
+﻿
+@{
+    
+    Layout = null;
+}
+
+<!Doctype html>
+<html lang="en" data-bs-theme="auto">
+<head>
+
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/sign-in.css" rel="stylesheet" />
+    <style>
+
+        body {
+            background-image: url("/docs/ofis.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Tam ekran yüksekliği */
+            margin: 0; /* Sayfa boşluklarını sıfırla */
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.8); /* Form arka plan rengi ve opaklık */
+            padding: 20px; /* İç boşluk */
+            border-radius: 8px; /* Köşe yuvarlaklığı */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+            width: 100%;
+            max-width: 400px; /* Formun maksimum genişliği */
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.5); /* Beyaz renk, %50 opaklık */
+            border: 1px solid rgba(0, 0, 0, 0.2); /* Hafif gri bir sınır */
+            color: #000; /* Yazı rengini siyah yapabilirsiniz */
+        }
+
+            .form-control::placeholder {
+                color: rgba(255, 255, 255, 0.7); /* Placeholder rengi */
+            }
+
+            .form-control:focus {
+                background-color: rgba(255, 255, 255, 0.7); /* Focus durumda daha fazla opaklık */
+                border-color: rgba(0, 0, 0, 0.5); /* Daha belirgin bir sınır */
+            }
+
+
+    </style>
+
+</head>
+<body>
+    @using (Html.BeginForm("Kayit", "Personel", FormMethod.Post))
+    {
+        <h1 class="h3 mb-3 fw-bolder">İzin Takip Sistemi Kayıt Formu </h1>
+        <br />
+        <div class="form-floating">
+            <input type="text" class="form-control" id="personelAdSoyad" name="personelAdSoyad" required>
+            <label for="personelAdSoyad">Adınız</label>
+        </div>
+        <br />
+        <div class="form-floating">
+            <input type="email" class="form-control" id="personelEmail" name="personelEmail" required>
+            <label for="personelEmail">Emailiniz</label>
+        </div>
+        <br />
+        <div class="form-floating">
+            <input type="text" class="form-control" id="personelTelefon" name="personelTelefon" required>
+            <label for="personelTelefon">Telefon Numaranız</label>
+        </div>
+        <br />
+        <div class="form-floating">
+            <input type="text" class="form-control" id="personelKullaniciAd" name="personelKullaniciAd" required>
+            <label for="personelKullaniciAd">Kullanıcı Adınız</label>
+        </div>
+        <br />
+        <div class="form-floating">
+            <input type="password" class="form-control" id="sifre" name="sifre" required>
+            <label for="sifre">Şifreniz</label>
+        </div>
+        <br />
+        <div class="form-floating">
+            <input type="number" class="form-control" id="personelDepartmanId" name="personelDepartmanId" required>
+            <label for="personelDepartmanId">Çalışacağınız Departmanın Id Numarası (Yönetim:1 Personel:2)</label>
+        </div>
+        <br />
+        <button class="btn btn-primary w-100 py-2" type="submit">Kayıt Ol</button>
+        <br /><br />
+    }
+
+</body>
+</html>

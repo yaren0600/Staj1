@@ -1,0 +1,40 @@
+﻿@model PersonlIzinTakipSistemi.Models.IzinBasvurulari
+@{
+    ViewBag.Title = "Listele";
+    Layout = "~/Views/Shared/_LayoutPersonel.cshtml";
+}
+
+<!-- Listele.cshtml -->
+
+
+<div class="container mt-5">
+        @foreach (var i in ViewBag.izinler)
+            {
+                <div class="card">
+                    <div class="card-header bg-black text-center text-white">
+                        @ViewBag.personel.personelAdSoyad
+                    </div> 
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Başvuru Tarihi: @i.basvuruTarih</li>
+                            <li class="list-group-item ">Bitiş Tarihi: @i.bitisTarih</li>
+                            <li class="list-group-item">İzin Tür: @i.izinTur</li>
+                        </ul>
+                    </div>
+                </div>
+            }
+</div>
+@*<table>
+    <thead>
+        <tr>
+            <th>İzin Başvuru ID</th>
+            <th>İzin Tarihi</th>
+            <th>İzin Türü</th>
+            <th>Başvuru Tarihi</th>
+            <th>Bitiş Tarihi</th>
+        </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+</table>*@

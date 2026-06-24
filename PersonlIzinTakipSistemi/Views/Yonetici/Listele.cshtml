@@ -1,0 +1,78 @@
+﻿
+@model List<PersonlIzinTakipSistemi.Models.Personeller>
+@{
+    ViewBag.Title = "Listele";
+    Layout = "~/Views/Shared/_LayoutYönetici.cshtml";
+}
+
+
+<!Doctype html>
+<html lang="en" data-bs-theme="auto">
+<head>
+
+    <style>
+
+        body {
+            background-image: url("/docs/ofis.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .table-tranparent {
+            opacity: 0.8; /* Tablonun şeffaflığını ayarlar */
+        }
+
+            .table-tranparent:hover {
+                opacity: 1; /* Üzerine gelindiğinde tamamen opak olur */
+            }
+    </style>
+
+</head>
+<body>
+    <table class="table  table-tranparent table-bordered">
+        <tr>
+            <th>Personel Id</th>
+            <th>Personel Ad Soyad</th>
+            <th>Personel E-mail</th>
+            <th>Personel Telefon</th>
+            <th>Personel Kullanıcı Ad</th>
+            <th>Personel Çıkışı</th>
+        </tr>
+
+        <tbody>
+            @foreach (var p in ViewBag.personel)
+            {
+                if (p.personelDepartmanId == 2)
+                {
+                    <tr>
+                        <td>@p.personelId</td>
+                        <td>@p.personelAdSoyad</td>
+                        <td>@p.personelEmail</td>
+                        <td>@p.personelTelefon</td>
+                        <td>@p.personelKulaniciAd</td>
+                        
+                        <td><a href="/Yonetici/SIL/@p.personelId" class="btn btn-outline-warning">SİL</a></td>
+                    </tr>     
+                }
+
+                else if (p.personelDepartmanId == 1)
+                {
+        <tr>
+            <td>@p.personelId</td>
+            <td>@p.personelAdSoyad</td>
+            <td>@p.personelEmail</td>
+            <td>@p.personelTelefon</td>
+            <td>@p.personelKulaniciAd</td>
+            <td></td>
+        </tr>
+
+                }
+
+            }
+        </tbody>
+    </table>
+    
+</body>
+</html>

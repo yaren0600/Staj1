@@ -1,0 +1,76 @@
+﻿@model PersonlIzinTakipSistemi.Models.IzinTurleri
+@{
+    ViewBag.Title = "Yeni";
+    Layout = "~/Views/Shared/_LayoutPersonel.cshtml";
+}
+
+<!Doctype html>
+<html lang="en" data-bs-theme="auto">
+<head>
+
+    <style>
+
+        body {
+            background-image: url("/docs/ofis.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+
+        .card-transparent {
+            opacity: 0.8; /* Kartın şeffaflığını ayarlar */
+        }
+
+        .card-transparent:hover {
+                opacity: 1; /* Üzerine gelindiğinde tamamen opak olur */
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+        <div class="card card-transparent mt-3">
+            <div class="card-header">
+                Yeni İzin Başvurusu
+            </div>
+            <div class="card-body">
+                @using(Html.BeginForm("Yeni", "Personel", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label for="personelId" class="form-label">Personel Numaranızı Girin</label>
+                    <input type="number" class="form-control" id="personelId" name="personelId" required />
+                </div>
+                <div class="mb-3">
+                    <label for="personelAd" class="form-label mb-3">Adınızı Girin</label>
+                    <input type="text" class="form-control" id="personelAd" name="personelAd" required/>
+                </div>
+                    <select class="form-select mb-3" name="selectPer" id="selectPer" required>
+                        @foreach(var izinTur in ViewBag.izinTur)
+                {
+                    <option value="@izinTur.izinTurId">@izinTur.izinTurAd</option>
+                }
+                    </select>
+                <div class="mb-3">
+                    <label for="basvuruTarih" class="form-label">Başlangıç Tarihini Girin</label>
+                    <input type="datetime" class="form-control" id="basvuruTarih" name="basvuruTarih" required/>
+                </div>
+                <div class="mb-3">
+                    <label for="bitisTarih" class="form-label">Bitiş Tarihini Girin</label>
+                    <input type="datetime" class="form-control" id="bitisTarih" name="bitisTarih" required/>
+                </div>
+                <div class="mb-3">
+                    <button href="/Personel/Takip/" type="submit" class="btn btn-light">İzin Başvurusunu Kaydet</button>
+                </div>
+
+            }
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
